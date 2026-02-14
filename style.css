@@ -71,7 +71,6 @@ body {
   border-color: #00AEEF;
 }
 
-/* === ЭФФЕКТ MISS === */
 #missText {
   position: fixed;
   font-family: 'Bebas Neue', sans-serif;
@@ -84,7 +83,6 @@ body {
   text-shadow: 0 0 10px rgba(255, 70, 85, 0.8);
 }
 
-/* === КНОПКА "НЕТ" В ЛОВУШКЕ === */
 #q3Btns {
   position: relative;
   min-height: 200px;

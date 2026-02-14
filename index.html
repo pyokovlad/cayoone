@@ -9,13 +9,11 @@
 </head>
 <body>
   <div class="container">
-    <!-- ЭКРАН 0: ПРИВЕТСТВИЕ -->
     <div id="screen0" class="screen">
       <div class="text">Привет, Леся, поздравляю тебя с Днём Святого Валентина и хочу задать тебе несколько вопросов</div>
       <button class="btn btn-main" onclick="goToQ1()">ОК</button>
     </div>
 
-    <!-- ВОПРОС 1 -->
     <div id="q1" class="screen hidden">
       <div class="text">Если я поменяю ник на "FakeAnanas", поменяешь ли ты свой на "nAts"?</div>
       <div class="btns">
@@ -24,7 +22,6 @@
       </div>
     </div>
 
-    <!-- ВОПРОС 2 -->
     <div id="q2" class="screen hidden">
       <div class="text">Разрешишь ли ты мне занять слот в твоём сердце, даже если там уже находится коля зеро валорант?</div>
       <div class="btns">
@@ -33,7 +30,6 @@
       </div>
     </div>
 
-    <!-- ВОПРОС 3 -->
     <div id="q3" class="screen hidden">
       <div class="text">И последний.... Если я не nAts из Team Liquid и не Keiko из NRG Esports, но каждый день готов пикать только тебя, бить с тобой в каждой - игру жизни и оставаться твоим единственным дуо… Будешь ли ты моей Валентинкой?</div>
       <div class="btns" id="q3Btns">
@@ -42,16 +38,13 @@
       </div>
     </div>
 
-    <!-- ФИНАЛ -->
     <div id="finalScreen" class="screen hidden">
-      <div class="text">Ура! ❤️</div>
+      <div class="text">С днем Святого Валентина, солнышко ❤️</div>
     </div>
   </div>
 
-  <!-- АУДИО -->
   <audio id="missSound" src="miss.mp3" preload="auto"></audio>
 
-  <!-- ЭФФЕКТ MISS -->
   
 
   <script src="script.js"></script>

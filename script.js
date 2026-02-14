@@ -17,10 +17,25 @@ function goToQ3() {
 
 function showFinal() {
   document.querySelectorAll('.screen').forEach(el => el.classList.add('hidden'));
-  document.getElementById('finalScreen').classList.remove('hidden');
+  
+  const finalScreen = document.getElementById('finalScreen');
+  finalScreen.classList.remove('hidden');
+
+  if (!finalScreen.querySelector('video')) {
+    const video = document.createElement('video');
+    video.src = 'final-video.mp4';
+    video.controls = true;
+    video.style.width = '100%';
+    video.style.maxWidth = '500px';
+    video.style.borderRadius = '8px';
+    video.style.marginTop = '20px';
+    
+    finalScreen.appendChild(video);
+    
+    video.play().catch(e => console.log("Авто-воспроизведение заблокировано:", e));
+  }
 }
 
-// === ВОПРОС 1: НЕТ ===
 function handleNoQ1() {
   const screen = document.getElementById('q1');
   screen.innerHTML = `
@@ -29,7 +44,6 @@ function handleNoQ1() {
   `;
 }
 
-// === ВОПРОС 2: НЕТ ===
 function handleNoQ2() {
   const screen = document.getElementById('q2');
   screen.innerHTML = `
@@ -38,18 +52,15 @@ function handleNoQ2() {
   `;
 }
 
-// === ЛОВУШКА НА Q3 ===
 document.getElementById('trapBtn').onmouseover = function(e) {
   const btn = e.target;
   const container = document.getElementById('q3Btns');
   
-  // Сохраняем старую позицию (для MISS)
   const rect = btn.getBoundingClientRect();
   const containerRect = container.getBoundingClientRect();
   const oldX = rect.left - containerRect.left + container.scrollLeft;
   const oldY = rect.top - containerRect.top + container.scrollTop;
 
-  // Размеры
   const btnWidth = btn.offsetWidth;
   const btnHeight = btn.offsetHeight;
   const containerWidth = container.offsetWidth;
@@ -66,13 +77,11 @@ document.getElementById('trapBtn').onmouseover = function(e) {
   btn.style.left = `${x}px`;
   btn.style.top = `${y}px`;
 
-  // Звук
   const sound = document.getElementById('missSound');
   sound.currentTime = 0;
   sound.volume = 0.25;
   sound.play().catch(() => {});
 
-  // MISS (внутри контейнера)
   const missText = document.createElement('div');
   missText.textContent = 'MISS';
   missText.style.position = 'absolute';
@@ -95,7 +104,6 @@ document.getElementById('trapBtn').onmouseover = function(e) {
     }, 500);
   }, 300);
 
-  // Счётчик
   teleportCount++;
   if (teleportCount === 3) {
     const screen = document.getElementById('q3');
@@ -110,28 +118,10 @@ document.getElementById('trapBtn').onmouseover = function(e) {
     }
   }
 
-  // Отключаем pointer-events
   btn.style.pointerEvents = 'none';
   setTimeout(() => {
     btn.style.pointerEvents = 'auto';
   }, 50);
 };
 
-// Если всё же нажали "Нет"
-document.getElementById('trapBtn').onclick = function() {
-  const btns = document.getElementById('q3Btns');
-  btns.innerHTML = `
-    <button class="btn btn-yes" onclick="showHug()">Да</button>
-    <button class="btn btn-yes" onclick="showVideo()">Да</button>
-  `;
-};
 
-function showHug() {
-  const screen = document.getElementById('q3');
-  screen.innerHTML = '<div class="text">Обнимаю ❤️</div>';
-}
-
-function showVideo() {
-  const screen = document.getElementById('q3');
-  screen.innerHTML = '<video src="final-video.mp4" controls autoplay style="width:100%;max-width:500px;border-radius:8px;"></video>';
-}
